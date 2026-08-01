@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-ink dark:text-sand-50;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-clay-200 text-forest-900;
+  }
+  *:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-clay-500;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-forest-800 text-sand-50 px-5 py-2.5 hover:bg-forest-700 active:scale-[0.98] shadow-soft;
+  }
+  .btn-accent {
+    @apply btn bg-clay-500 text-white px-5 py-2.5 hover:bg-clay-600 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply btn border-2 border-forest-800 text-forest-800 dark:border-sand-100 dark:text-sand-50 px-5 py-2.5 hover:bg-forest-800 hover:text-white dark:hover:bg-forest-700;
+  }
+  .btn-ghost {
+    @apply btn text-forest-800 dark:text-sand-100 px-4 py-2 hover:bg-forest-50 dark:hover:bg-forest-900;
+  }
+  .card {
+    @apply rounded-2xl bg-white dark:bg-forest-900 shadow-card border border-forest-100/60 dark:border-forest-800;
+  }
+  .input {
+    @apply w-full rounded-xl border border-forest-200 dark:border-forest-700 bg-white dark:bg-forest-950 px-4 py-2.5 text-ink dark:text-sand-50 placeholder:text-forest-300 focus:border-clay-500 focus:ring-2 focus:ring-clay-200 dark:focus:ring-clay-900 outline-none transition-colors;
+  }
+  .label {
+    @apply block text-sm font-semibold text-forest-800 dark:text-sand-200 mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full bg-forest-50 dark:bg-forest-800 text-forest-700 dark:text-forest-200 text-xs font-semibold px-2.5 py-1;
+  }
+}
